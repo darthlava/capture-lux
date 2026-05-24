@@ -1,59 +1,141 @@
 "use client";
 
+import { motion } from "framer-motion";
+
 export default function Contact() {
   return (
-    <section id="contact" className="px-10 py-32">
-      <h2 className="text-2xl mb-12 tracking-wide">Contact</h2>
-
-      <form
-        onSubmit={async (e) => {
-        e.preventDefault();
-
-        const form = e.currentTarget; 
-        const formData = new FormData(form);
-
-        const res = await fetch("/api/contact", {
-            method: "POST",
-            body: JSON.stringify({
-            name: formData.get("name"),
-            email: formData.get("email"),
-            message: formData.get("message"),
-            }),
-        });
-
-        if (res.ok) {
-            alert("Message sent!");
-            form.reset(); 
-        } else {
-            alert("Something went wrong.");
-        }
-        }}
-                className="max-w-xl space-y-6"
+    <section
+      id="contact"
+      style={{
+        padding: "8rem 4rem",
+        background: "#F7F5F1",
+      }}
+    >
+      <motion.div
+        initial={{ opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.7 }}
+        style={{ maxWidth: "700px", margin: "0 auto" }}
+      >
+        <p
+          style={{
+            fontFamily: "'Jost', sans-serif",
+            fontSize: "0.68rem",
+            letterSpacing: "0.25em",
+            textTransform: "uppercase",
+            color: "#B8973A",
+            marginBottom: "1rem",
+            textAlign: "center",
+          }}
         >
-        <input
-            name="name"
-            type="text"
-            placeholder="Name"
-            className="w-full border-b border-neutral-300 py-2 bg-transparent outline-none"
-        />
+          <span
+            style={{
+              display: "inline-block",
+              width: "40px",
+              height: "1px",
+              background: "#B8973A",
+              verticalAlign: "middle",
+              marginRight: "12px",
+            }}
+          />
+          Contact Us
+        </p>
 
-        <input
-            name="email"
-            type="email"
-            placeholder="Email"
-            className="w-full border-b border-neutral-300 py-2 bg-transparent outline-none"
-        />
+        <h2
+          className="display"
+          style={{
+            fontSize: "clamp(2rem, 4vw, 3rem)",
+            fontWeight: 300,
+            marginBottom: "3rem",
+            textAlign: "center",
+          }}
+        >
+          Let's Begin Your Move
+        </h2>
 
-        <textarea
-            name="message"
-            placeholder="Message"
-            className="w-full border-b border-neutral-300 py-2 bg-transparent outline-none"
-        />
+        <form
+          style={{
+            display: "grid",
+            gap: "1.5rem",
+            background: "#fff",
+            padding: "3rem",
+            border: "1px solid rgba(27,42,63,0.12)",
+            boxShadow: "0 12px 40px rgba(27,42,63,0.08)",
+          }}
+        >
+          <div style={{ display: "grid", gap: "1rem" }}>
+            <label style={{ fontFamily: "'Jost', sans-serif", fontSize: "0.9rem" }}>
+              Full Name
+            </label>
+            <input
+              type="text"
+              style={{
+                padding: "0.9rem 1rem",
+                border: "1px solid rgba(27,42,63,0.2)",
+                fontSize: "1rem",
+                outline: "none",
+                transition: "border 0.2s",
+              }}
+              onFocus={(e) => (e.target.style.border = "1px solid #B8973A")}
+              onBlur={(e) => (e.target.style.border = "1px solid rgba(27,42,63,0.2)")}
+            />
+          </div>
 
-        <button className="mt-4 text-sm tracking-widest">
-            SEND
-        </button>
+          <div style={{ display: "grid", gap: "1rem" }}>
+            <label style={{ fontFamily: "'Jost', sans-serif", fontSize: "0.9rem" }}>
+              Email Address
+            </label>
+            <input
+              type="email"
+              style={{
+                padding: "0.9rem 1rem",
+                border: "1px solid rgba(27,42,63,0.2)",
+                fontSize: "1rem",
+                outline: "none",
+                transition: "border 0.2s",
+              }}
+              onFocus={(e) => (e.target.style.border = "1px solid #B8973A")}
+              onBlur={(e) => (e.target.style.border = "1px solid rgba(27,42,63,0.2)")}
+            />
+          </div>
+
+          <div style={{ display: "grid", gap: "1rem" }}>
+            <label style={{ fontFamily: "'Jost', sans-serif", fontSize: "0.9rem" }}>
+              Message
+            </label>
+            <textarea
+              rows={5}
+              style={{
+                padding: "1rem",
+                border: "1px solid rgba(27,42,63,0.2)",
+                fontSize: "1rem",
+                outline: "none",
+                transition: "border 0.2s",
+              }}
+              onFocus={(e) => (e.target.style.border = "1px solid #B8973A")}
+              onBlur={(e) => (e.target.style.border = "1px solid rgba(27,42,63,0.2)")}
+            />
+          </div>
+
+          <button
+            type="submit"
+            style={{
+              padding: "1rem 2rem",
+              background: "#B8973A",
+              color: "#fff",
+              fontSize: "0.85rem",
+              letterSpacing: "0.15em",
+              textTransform: "uppercase",
+              border: "none",
+              cursor: "pointer",
+              marginTop: "1rem",
+            }}
+          >
+            Send Message
+          </button>
         </form>
-    </section> 
+      </motion.div>
+    </section>
   );
 }

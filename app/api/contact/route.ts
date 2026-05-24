@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
 
-const resend = new Resend('re_RD1ac6fL_6mddcys5hXQE1KBBfFna7E4D');
+const resend = new Resend(process.env.RESEND_API_KEY);
 
 export async function POST(req: Request) {
   try {
@@ -11,10 +11,10 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: "Missing fields" }, { status: 400 });
     }
 
-    await resend.emails.send({
-      from: "onboarding@resend.dev", // change later
-      to: "ethanlava22@gmail.com",          // <-- PUT YOUR EMAIL HERE
-      subject: "New Photography Inquiry",
+    const data = await resend.emails.send({
+      from: "onboarding@resend.dev", 
+      to: "primecarerelocations@gmail.com'",
+      subject: "New Moving Inquiry",
       html: `
         <h2>New Contact Submission</h2>
         <p><strong>Name:</strong> ${name}</p>
@@ -24,8 +24,11 @@ export async function POST(req: Request) {
       `,
     });
 
+    console.log("RESEND RESPONSE:", data);
+
     return NextResponse.json({ success: true });
   } catch (err) {
+    console.error("RESEND ERROR:", err);
     return NextResponse.json({ error: "Failed to send" }, { status: 500 });
   }
 }
